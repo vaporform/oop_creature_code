@@ -56,6 +56,27 @@ class SwimmingCreature(Creature):
         target.hp -= self.attack_power
         print(f"{target.name} HP is now {target.hp}")
 
+
+class FireCreature(Creature):
+    def __init(self, name, hp, attack_power):
+        super().__init__(name,hp,attack_power)
+        self.fire_level = 0
+        # 0 to 100
+    
+    def emit_fire(self,amount):
+        self.fire_level = amount
+        print(f"{self.name} charges their fire to {self.fire_level}.")
+    
+    def attack(self,target):
+        if not self.is_alive():
+            print(f"{self.name} cannot attack because it is defeated.")
+            return
+
+        print(f"{self.name} blows fire of {self.fire_level} power!")
+        print(f"It burns {target.name} for {int(self.attack_power*self.fire_level/100)} damage!")
+        target.hp -= int(self.attack_power*self.fire_level/100)
+        print(f"{target.name} HP is now {target.hp}")
+
 if __name__ == "__main__":
     print("=== Creature Class Tests ===\n")
 
@@ -132,4 +153,14 @@ if __name__ == "__main__":
     print()
 
     print("=== Tests Completed ===")
+    print()
+
+    print("=== FireCreature Tests ===\n")
+    e_dragon = FireCreature("Elder Dragon", 45, 100)
+    e_dragon.emit_fire(30)
+    print(f"Fire should be 30 → Actual: {e_dragon.fire_level}")
+
+    dummy = Creature("Practice Dummy", 40, 0)
+    e_dragon.attack(dummy)
+    print(f"Dummy HP should be 10 → Actual: {dummy.hp}")
     print()
